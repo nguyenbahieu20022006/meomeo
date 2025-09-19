@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi cho meomeo </title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom right, #ff9a9e, #fad0c4, #fad0c4, #a18cd1);
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .lover-section {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 235, 238, 0.7);
+        }
+        
+        .lover-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #ff9a9e;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 20px;
+        }
+        
+        .lover-section h2 {
+            color: #ff6b6b;
+            font-size: 24px;
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .password-section {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 30px;
+            font-size: 32px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .password-display {
+            width: 100%;
+            max-width: 300px;
+            height: 50px;
+            background: white;
+            border: 2px solid #ff9a9e;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            letter-spacing: 5px;
+            padding-right: 10px;
+            color: #ff6b6b;
+        }
+        
+        .numpad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .numpad-btn {
+            height: 60px;
+            border: none;
+            background: #ff9a9e;
+            color: white;
+            border-radius: 10px;
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .numpad-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            background: #ff6b6b;
+        }
+        
+        .action-buttons {
+            display: flex;
+            width: 100%;
+            max-width: 300px;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .submit-btn, .clear-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .submit-btn {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .clear-btn {
+            background: #b0b0b0;
+            color: white;
+        }
+        
+        .submit-btn:active, .clear-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .letter {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 700px;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgNzAwIDUwMCI+PHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iNjgwIiBoZWlnaHQ9IjQ4MCIgZmlsbD0iI2ZmZmZmZiIgcng9IjEwIiByeT0iMTAiIHN0cm9rZT0iI2ZmOWE5ZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjEwIiB5MT0iMTAiIHgyPSI2NDAiIHkyPSIxMCIgc3Ryb2tlPSIjZmY5YTllIiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=') no-repeat center/cover;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            z-index: 100;
+            text-align: center;
+        }
+        
+        .letter-content {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .letter h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff6b6b;
+            margin-bottom: 30px;
+            font-size: 42px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .letter p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            line-height: 1.6;
+            color: #5a5a5a;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .photo-frame {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 5px solid white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .photo-frame:hover {
+            transform: scale(1.1);
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .frame-1 {
+            top: 10%;
+            left: 5%;
+        }
+        
+        .frame-2 {
+            top: 10%;
+            right: 5%;
+        }
+        
+        .frame-3 {
+            bottom: 10%;
+            left: 5%;
+        }
+        
+        .frame-4 {
+            bottom: 10%;
+            right: 5%;
+        }
+        
+        .frame-5 {
+            top: 40%;
+            left: 2%;
+        }
+        
+        .frame-6 {
+            top: 40%;
+            right: 2%;
+        }
+        
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b6b;
+            opacity: 0;
+            animation: fall 5s linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .heart-shoot {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b6b;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 50;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            .lover-section, .password-section {
+                padding: 20px;
+            }
+            
+            .lover-image {
+                width: 150px;
+                height: 150px;
+            }
+            
+            h1 {
+                font-size: 26px;
+            }
+            
+            .letter {
+                padding: 40px 20px;
+            }
+            
+            .letter h2 {
+                font-size: 32px;
+            }
+            
+            .letter p {
+                font-size: 22px;
+            }
+            
+            .photo-frame {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content-wrapper">
+            <div class="lover-section">
+                <img src="img/anh1.jpg" alt="Ảnh người yêu" class="lover-image">
+                <h2>meomeo</h2>
+            </div>
+            
+            <div class="password-section">
+                <h1>Meo nhớ ngày chúng ta gặp nhau không đó. Nhập vào đi:3 ❤️</h1>
+                
+                <div class="password-display" id="password-display"></div>
+                
+                <div class="numpad">
+                    <button class="numpad-btn" data-value="1">1</button>
+                    <button class="numpad-btn" data-value="2">2</button>
+                    <button class="numpad-btn" data-value="3">3</button>
+                    <button class="numpad-btn" data-value="4">4</button>
+                    <button class="numpad-btn" data-value="5">5</button>
+                    <button class="numpad-btn" data-value="6">6</button>
+                    <button class="numpad-btn" data-value="7">7</button>
+                    <button class="numpad-btn" data-value="8">8</button>
+                    <button class="numpad-btn" data-value="9">9</button>
+                    <button class="numpad-btn" data-value="0">0</button>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="clear-btn" id="clear-btn">Xóa</button>
+                    <button class="submit-btn" id="submit-btn">Gửi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    
+    <div class="letter" id="letter">
+        <div class="close-btn" id="close-btn">X</div>
+        <div class="letter-content">
+            <h2>Hé luu bạn cutee:3</h2>
+            <p>Mình biết kiểu gì meo cũng sẽ đến được đây mà. Mình chỉ mún nói là cậu cutee lắm ó:3</p>
+            <p>Mong là sau này mình vẫn còn đc thấy sự dễ thương này của bạn này hí hí...</p>
+        </div>
+        
+        <div class="photo-frame frame-1">
+            <img src="img/anh2.jpg" alt="Ảnh 1">
+        </div>
+        <div class="photo-frame frame-2">
+            <img src="img/anh3.jpg" alt="Ảnh 2">
+        </div>
+        <div class="photo-frame frame-3">
+            <img src="img/anh4.jpg" alt="Ảnh 3">
+        </div>
+        <div class="photo-frame frame-4">
+            <img src="img/anh5.jpg" alt="Ảnh 4">
+        </div>
+        <div class="photo-frame frame-5">
+            <img src="img/anh6.jpg" alt="Ảnh 5">
+        </div>
+        <div class="photo-frame frame-6">
+            <img src="img/anh7.jpg" alt="Ảnh 6">
+        </div>
+    </div>
+    
+    <div class="hearts" id="hearts"></div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordDisplay = document.getElementById('password-display');
+            const numpadButtons = document.querySelectorAll('.numpad-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            const letter = document.getElementById('letter');
+            const overlay = document.getElementById('overlay');
+            const closeBtn = document.getElementById('close-btn');
+            const heartsContainer = document.getElementById('hearts');
+            
+            let password = '';
+            const correctPassword = '1305';
+            
+            // Thêm số vào mật khẩu
+            numpadButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (password.length < 4) {
+                        password += this.getAttribute('data-value');
+                        updatePasswordDisplay();
+                        
+                        // Hiệu ứng nhấn nút
+                        this.style.transform = 'scale(0.95)';
+                        this.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.1)';
+                        this.style.background = '#ff6b6b';
+                        
+                        setTimeout(() => {
+                            this.style.transform = '';
+                            this.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.1)';
+                            this.style.background = '#ff9a9e';
+                        }, 100);
+                    }
+                });
+            });
+            
+            // Cập nhật hiển thị mật khẩu
+            function updatePasswordDisplay() {
+                passwordDisplay.textContent = '*'.repeat(password.length);
+            }
+            
+            // Xóa mật khẩu
+            clearBtn.addEventListener('click', function() {
+                password = '';
+                updatePasswordDisplay();
+                
+                // Hiệu ứng nhấn nút
+                this.style.transform = 'scale(0.95)';
+                this.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.1)';
+                
+                setTimeout(() => {
+                    this.style.transform = '';
+                    this.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.15)';
+                }, 100);
+            });
+            
+            // Tạo trái tim rơi
+            function createFallingHearts() {
+                for (let i = 0; i < 30; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    heartsContainer.appendChild(heart);
+                }
+            }
+            
+            // Hiệu ứng trái tim bắn ra
+            function shootHearts() {
+                for (let i = 0; i < 20; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart-shoot');
+                    heart.innerHTML = '❤';
+                    heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    
+                    const startX = window.innerWidth / 2;
+                    const startY = window.innerHeight / 2;
+                    
+                    heart.style.left = startX + 'px';
+                    heart.style.top = startY + 'px';
+                    
+                    document.body.appendChild(heart);
+                    
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 2 + Math.random() * 2;
+                    const distance = 100 + Math.random() * 200;
+                    
+                    const x = Math.cos(angle) * distance;
+                    const y = Math.sin(angle) * distance;
+                    
+                    heart.animate([
+                        { 
+                            transform: `translate(0, 0)`,
+                            opacity: 1
+                        },
+                        { 
+                            transform: `translate(${x}px, ${y}px)`,
+                            opacity: 0
+                        }
+                    ], {
+                        duration: 1000 + Math.random() * 500,
+                        easing: 'ease-out'
+                    }).onfinish = () => {
+                        heart.remove();
+                    };
+                }
+            }
+            
+            // Xử lý sự kiện nhấn nút
+            submitBtn.addEventListener('click', function() {
+                // Hiệu ứng nhấn nút
+                this.style.transform = 'scale(0.95)';
+                this.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.1)';
+                
+                setTimeout(() => {
+                    this.style.transform = '';
+                    this.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.15)';
+                }, 100);
+                
+                if (password === correctPassword) {
+                    shootHearts();
+                    setTimeout(function() {
+                        letter.style.display = 'block';
+                        overlay.style.display = 'block';
+                    }, 800);
+                } else {
+                    alert('Mật khẩu sai rồi bé iu! Thử lại nhé ❤️');
+                    password = '';
+                    updatePasswordDisplay();
+                }
+            });
+            
+            // Đóng thư
+            closeBtn.addEventListener('click', function() {
+                letter.style.display = 'none';
+                overlay.style.display = 'none';
+                password = '';
+                updatePasswordDisplay();
+            });
+            
+            // Khởi tạo trái tim rơi
+            createFallingHearts();
+        });
+    </script>
+</body>
+</html>
